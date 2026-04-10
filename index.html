@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Philippines Emergency Contacts</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f9;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #d62828;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: #555;
+      margin-bottom: 25px;
+    }
+
+    .button-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      max-width: 900px;
+      margin: auto;
+      margin-bottom: 30px;
+    }
+
+    button {
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .fire { background-color: #e63946; }
+    .flood { background-color: #457b9d; }
+    .earthquake { background-color: #6d597a; }
+    .typhoon { background-color: #1d3557; }
+    .medical { background-color: #2a9d8f; }
+    .crime { background-color: #264653; }
+    .accident { background-color: #f4a261; }
+    .landslide { background-color: #8d6e63; }
+    .power { background-color: #ffb703; color: black; }
+    .gas { background-color: #e76f51; }
+    .rescue { background-color: #588157; }
+
+    .contact-box {
+      background-color: white;
+      max-width: 550px;
+      margin: auto;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0px 5px 15px rgba(0,0,0,0.15);
+      min-height: 220px;
+    }
+
+    .contact-box h2 {
+      color: #d62828;
+      margin-bottom: 15px;
+    }
+
+    .contact-box p {
+      font-size: 16px;
+      margin: 10px 0;
+      color: #333;
+    }
+
+    .footer {
+      margin-top: 30px;
+      color: #666;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      button {
+        font-size: 14px;
+        padding: 12px;
+      }
+
+      .contact-box {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Philippines Emergency Contacts</h1>
+  <p class="subtitle">Click a button to view emergency hotline numbers.</p>
+
+  <div class="button-container">
+    <button class="fire" onclick="showContact('fire')">🔥 Fire</button>
+    <button class="flood" onclick="showContact('flood')">🌊 Flood</button>
+    <button class="earthquake" onclick="showContact('earthquake')">🌎 Earthquake</button>
+    <button class="typhoon" onclick="showContact('typhoon')">🌀 Typhoon</button>
+    <button class="medical" onclick="showContact('medical')">🚑 Medical</button>
+    <button class="crime" onclick="showContact('crime')">🚔 Crime</button>
+    <button class="accident" onclick="showContact('accident')">🚗 Road Accident</button>
+    <button class="landslide" onclick="showContact('landslide')">⛰️ Landslide</button>
+    <button class="power" onclick="showContact('power')">💡 Power Outage</button>
+    <button class="gas" onclick="showContact('gas')">⚠️ Gas Leak</button>
+    <button class="rescue" onclick="showContact('rescue')">🆘 Rescue</button>
+  </div>
+
+  <div class="contact-box" id="contactBox">
+    <h2>Welcome</h2>
+    <p>Select an emergency type to see hotline numbers.</p>
+  </div>
+
+  <div class="footer">
+    National Emergency Hotline: <strong>911</strong>
+  </div>
+
+  <script>
+    function showContact(type) {
+      const box = document.getElementById("contactBox");
+
+      const contacts = {
+        fire: `
+          <h2>🔥 Fire Emergency</h2>
+          <p><strong>National Emergency:</strong> 911</p>
+          <p><strong>Bureau of Fire Protection:</strong> (02) 8426-0219</p>
+          <p><strong>Police Hotline:</strong> 117</p>
+        `,
+
+        flood: `
+          <h2>🌊 Flood Emergency</h2>
+          <p><strong>National Emergency:</strong> 911</p>
+          <p><strong>Philippine Red Cross:</strong> 143</p>
+        `,
+
+        earthquake: `
+          <h2>🌎 Earthquake Emergency</h2>
+          <p><strong>National Emergency:</strong> 911</p>
+          <p><strong>Philippine Red Cross:</strong> 143</p>
+          <p><strong>Police Hotline:</strong> 117</p>
+        `,
+
+        typhoon: `
+          <h2>🌀 Typhoon Emergency</h2>
+          <p><strong>National Emergency:</strong> 911</p>
+          <p><strong>Philippine Red Cross:</strong> 143</p>
+          <p><strong>Disaster Response:</strong> 911</p>
+        `,
+
+        medical: `
+          <h2>🚑 Medical Emergency</h2>
+          <p><strong>Ambulance:</strong> 911</p>
+          <p><strong>Philippine Red Cross:</strong> 143</p>
+          <p><strong>Department of Health:</strong> 8711-1001</p>
+        `,
+
+        crime: `
+          <h2>🚔 Crime Emergency</h2>
+          <p><strong>Police Hotline:</strong> 117</p>
+          <p><strong>National Emergency:</strong> 911</p>
+          <p><strong>Government Complaint Hotline:</strong> 8888</p>
+        `,
+
+        accident: `
+          <h2>🚗 Road Accident</h2>
+          <p><strong>National Emergency:</strong> 911</p>
+          <p><strong>MMDA Hotline:</strong> 136</p>
+          <p><strong>Philippine Red Cross:</strong> 143</p>
+        `,
+
+        landslide: `
+          <h2>⛰️ Landslide Emergency</h2>
+          <p><strong>National Emergency:</strong> 911</p>
+          <p><strong>Philippine Red Cross:</strong> 143</p>
+          <p><strong>Police Hotline:</strong> 117</p>
+        `,
+
+        power: `
+          <h2>💡 Power Outage</h2>
+          <p><strong>Meralco Hotline:</strong> 16211</p>
+          <p><strong>National Emergency:</strong> 911</p>
+        `,
+
+        gas: `
+          <h2>⚠️ Gas Leak</h2>
+          <p><strong>National Emergency:</strong> 911</p>
+          <p><strong>Bureau of Fire Protection:</strong> (02) 8426-0219</p>
+          <p><strong>Police Hotline:</strong> 117</p>
+        `,
+
+        rescue: `
+          <h2>🆘 Rescue Emergency</h2>
+          <p><strong>National Emergency:</strong> 911</p>
+          <p><strong>Philippine Red Cross:</strong> 143</p>
+          <p><strong>Police Hotline:</strong> 117</p>
+        `
+      };
+
+      box.innerHTML = contacts[type];
+    }
+  </script>
+
+</body>
+</html>
